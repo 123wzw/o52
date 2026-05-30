@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipSync</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1 class="logo">ClipSync</h1>
+      <div class="status-bar">
+        <span id="status-dot" class="status-dot disconnected"></span>
+        <span id="status-text">Disconnected</span>
+        <button id="reconnect-btn" class="btn btn-sm" title="Reconnect">Reconnect</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="history">History</button>
+      <button class="tab" data-tab="search">Search</button>
+      <button class="tab" data-tab="melt">Melt Curve</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <div id="tab-history" class="tab-content active">
+      <div id="clip-history" class="clip-list"></div>
+    </div>
+
+    <div id="tab-search" class="tab-content">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search clips..." />
+        <button id="search-btn" class="btn">Search</button>
+      </div>
+      <div id="search-results" class="clip-list"></div>
+    </div>
+
+    <div id="tab-melt" class="tab-content">
+      <div class="melt-controls">
+        <div class="control-group">
+          <label>Sample Name</label>
+          <input type="text" id="melt-sample-name" value="Sample 1" />
+        </div>
+        <div class="control-group">
+          <label>Smooth Window</label>
+          <select id="melt-smooth">
+            <option value="1">1 (None)</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="7">7</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Prominence</label>
+          <input type="number" id="melt-prominence" value="0.1" min="0.001" max="1" step="0.05" />
+        </div>
+        <div class="control-group demo-btns">
+          <label>Demo Data</label>
+          <button class="btn btn-sm demo-peak" data-peaks="1">1 Peak</button>
+          <button class="btn btn-sm demo-peak" data-peaks="2">2 Peaks</button>
+          <button class="btn btn-sm demo-peak" data-peaks="3">3 Peaks</button>
+        </div>
+      </div>
+
+      <div class="melt-raw-input">
+        <label>Paste Raw Data (CSV: Temperature,Fluorescence)</label>
+        <textarea id="melt-raw-data" placeholder="60,1.0&#10;60.5,0.998&#10;61,0.995&#10;..."></textarea>
+        <button id="melt-analyze-btn" class="btn">Analyze</button>
+      </div>
+
+      <div class="melt-chart-container">
+        <canvas id="melt-chart"></canvas>
+      </div>
+
+      <div class="melt-results" id="melt-results"></div>
+    </div>
+
+    <div id="tab-settings" class="tab-content">
+      <div class="settings-form">
+        <div class="setting-group">
+          <label>User ID</label>
+          <input type="text" id="setting-user-id" disabled />
+        </div>
+        <div class="setting-group">
+          <label>Device ID</label>
+          <input type="text" id="setting-device-id" disabled />
+        </div>
+        <div class="setting-group">
+          <label>WebSocket URL</label>
+          <input type="text" id="setting-ws-url" disabled />
+        </div>
+        <div class="setting-group">
+          <label>Connection Status</label>
+          <span id="setting-status">--</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
